@@ -1,5 +1,3 @@
-# Build variables yaml
-
 (Bolded example values are the defaults)
 
 | Variable Name                   | Value                                               | Required  | Example Values         |

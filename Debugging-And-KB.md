@@ -1,5 +1,3 @@
-# Debugging and KB
-
 **Following Windows install progress**
 When the install get started, open the VM in remote console, grab some popcorn, and watch the install go. The VM will shut down when everything is finished. There is no need for any interaction during the install process - just watch.
 

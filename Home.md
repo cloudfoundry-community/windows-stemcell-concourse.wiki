@@ -1,4 +1,4 @@
-# Getting Started in concourse
+## Getting Started in concourse
 
   Each pipeline job is run on a pre-built image distributed from the [cf-community docker hub](https://hub.docker.com/r/cfcommunity/windows-stemcell-concourse). Have a look at the Dockerfile to see what packages are baked in. Outside of what can be preinstalled in the image, there are a few assets the pipeline needs at run time...
 
