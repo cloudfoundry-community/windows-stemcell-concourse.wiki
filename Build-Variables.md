@@ -8,8 +8,6 @@
 | vcenter-username | User to interact with vcenter server. Needs the permission to create/config/remove VMs. | Yes | (string) |
 | vcenter-password | Password for vcenter user. | Yes | (string) |
 | vcenter-datacenter | Vsphere datacenter name, for placing VMs and data. Do not include a slash(/). | Yes | (alphanumeric, underscore, dash) |
-| vcenter-ca-certs | To connect with vcenter over a secure connection, you'll need to provide the certificate. Follow [this vmware doc](https://kb.vmware.com/s/article/2108294) to retrieve the Base64 string. Stembuild requires secure connections, which makes this variable required. | Yes | (string) |
-| base-vm-name | The name of the initial Windows VM created, used as a clone for stembuild. | Yes | **Win-Stemcell-Base** |
 | vm-folder | The vsphere datacenter VM folder to hold base and clone VMs. | Yes | Stemcell |
 | vm-datastore | The vsphere datastore to hold VM disks. | Yes | (alphanumeric, underscore, dash) |
 | vm-host | The vsphere host name or IP to create VMs on. | Yes |   |
@@ -26,6 +24,7 @@
 
 | Variable Name                   | Value                                               | Required  | Example Values         |
 | ------------------------------- | --------------------------------------------------- |:---------:| ---------------------- |
+| base-vm-name | The name of the initial Windows VM created, used as a clone for stembuild. | No | **Win-Stemcell-Base** |
 | vm-resource-pool | The vsphere resource pool where VMs are created. | No |   |
 | vm-network | The vsphere network name to associate with VMs | No | **VM Network** |
 | vm-cpu | Number of CPUs to give new VMs. Provide number only. | No | **4** |
@@ -43,3 +42,4 @@
 | vmware-tools-status | How strict will vmware tools compatability be enforced. The default value of "current" means your chosen version of vmware tools must be up to date with its ESXi host. Alternatly a value of "supported" means the tools can be an older but still supported version. [Here](https://packages.vmware.com/tools/versions) is a version mapping. | No | **current**, supported |
 | windows-install-timeout | Timeout the windows installation. If there's a bad value or something odd happens this process can run forever. This is a floating point number with an optional suffix: 's' for seconds (the default), 'm' for minutes, 'h' for hours or 'd' for days.  A duration of 0 disables the timeout. | No | **10m** |
 | timeout | Throughout the tasks, VM's are powered on, rebooted, and powered off. These actions can sometimes run forever. This timeout also applies to windows updates that install during bootup, thats why the default is 1 minute. This is a floating point number with an optional suffix: 's' for seconds (the default), 'm' for minutes, 'h' for hours or 'd' for days.  A duration of 0 disables the timeout. | No | **1m** |
+| vcenter-ca-certs | Communicating with vCenter over a secure connection is required. To connect with vcenter over a secure connection, you'll need to provide the certificate. Follow [this vmware doc](https://kb.vmware.com/s/article/2108294) to retrieve the Base64 string. Stembuild requires secure connections, which makes this variable required. | No | (string) |
